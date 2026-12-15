@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#101722">
+<title>Gubbio · Dashboard</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#101722;color:#edf3fa;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{padding:18px 22px 12px}
+header,.row,.between,.metrics,.hours,.days{display:flex;align-items:center}
+header,.between{justify-content:space-between}
+header{margin-bottom:16px}
+h1,h2,p{margin:0}
+h1{font-size:27px;font-weight:650;letter-spacing:-.7px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:1.5px;color:#93acc3;font-weight:600;margin-bottom:12px}
+.sub,.muted,footer{color:#9eafc1;font-size:13px;line-height:1.4}
+#clock{font-size:42px;font-weight:600;letter-spacing:-2px;line-height:1}
+#date{text-align:right}
+.row{align-items:stretch;margin-bottom:12px}
+.card{min-width:0;background:#1a2533;border:1px solid #2d3d50;border-radius:16px;padding:17px 19px;flex:1}
+.row .card+.card{margin-left:12px}
+.big{font-size:48px;line-height:1;font-weight:600;letter-spacing:-2px}
+.accent{color:#61d6c3}
+.hours,.days,.metrics{justify-content:space-between;align-items:stretch}
+.hours{margin-top:14px;border-top:1px solid #344356;padding-top:10px}
+.hour,.day,.metric{min-width:0}
+.hour,.day{text-align:center;flex:1}
+.hour strong,.day strong{display:block;font-size:17px;margin:3px 0}
+.symbol{font-size:21px;line-height:1.3}
+.days{margin-top:10px}
+.metric{flex:1}
+.metric strong{font-size:28px;display:block;letter-spacing:-1px}
+.chart{width:100%;height:62px;display:block;margin-top:8px}
+ul{padding:0;margin:0;list-style:none}
+li{padding:8px 0;border-bottom:1px solid #344356;font-size:15px;line-height:1.3}
+li:last-child{border:0}
+a{color:#a5d9ff;text-decoration:none}
+button,input,select{font:inherit}
+button{color:#edf3fa;background:#26384b;border:1px solid #42576e;border-radius:9px;padding:8px 12px;cursor:pointer}
+button:focus,a:focus,input:focus,select:focus{outline:2px solid #61d6c3}
+.actions{display:flex;align-items:center}
+.actions button+button{margin-left:8px}
+footer{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.status{font-size:12px;color:#b1bfce;margin-top:8px}
+.error{color:#ffcb87}
+#settings{margin-bottom:14px}
+label{display:block;font-size:14px;margin:10px 0 4px;color:#c7d5e4}
+input[type=text],input[type=password],select{width:100%;background:#101722;color:#edf3fa;border:1px solid #455970;border-radius:8px;padding:9px}
+input[type=checkbox]{vertical-align:middle}
+[hidden]{display:none!important}
+@media(min-width:1000px){body{padding:22px 30px 14px}.card{padding:21px 23px}.row{margin-bottom:16px}header{margin-bottom:20px}}
+@media(max-width:700px){body{padding:12px}.row{display:block}.row .card+.card{margin:10px 0 0}.card{padding:14px}#clock{font-size:32px}h1{font-size:21px}.actions{display:block}.actions button+button{margin:4px 0 0}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>Gubbio <span class="accent">·</span> Dashboard</h1><p class="sub">Meteo e allenamento</p></div>
+ <div id="date"><div id="clock">--:--</div><div class="sub" id="day"></div></div>
+</header>
+<section class="card" id="settings" hidden>
+ <h2>Impostazioni</h2>
+ <form id="config">
+  <label for="key">Chiave personale Intervals.icu</label>
+  <input id="key" type="password" autocomplete="off" placeholder="Incolla la chiave API">
+  <label><input id="remember" type="checkbox"> Ricorda la chiave su questo dispositivo</label>
+  <p class="muted">La chiave salvata nel browser può essere letta da chi accede al dispositivo o da codice della pagina.</p>
+  <label for="feed">Notizie</label>
+  <select id="feed"><option value="hn">Hacker News · tecnologia, inglese</option><option value="rss">Feed RSS / Atom personalizzato</option></select>
+  <div id="rssOptions" hidden>
+   <label for="rssUrl">URL HTTPS del feed pubblico</label>
+   <input id="rssUrl" type="text" placeholder="https://...">
+   <label><input id="proxy" type="checkbox"> Usa il convertitore esterno rss2json</label>
+   <p class="muted">Se attivo, l'indirizzo del feed viene inviato a rss2json.com. Non usare feed privati o con credenziali.</p>
+  </div>
+  <p style="margin-top:12px"><button type="submit">Salva e aggiorna</button> <button type="button" id="forget">Rimuovi chiave salvata</button></p>
+  <p class="status" id="configStatus" role="status"></p>
+ </form>
+</section>
+<div class="row">
+ <section class="card">
+  <h2>Meteo · Gubbio</h2>
+  <div class="between"><div><span class="big" id="temp">—</span><p id="condition" class="muted">Caricamento…</p></div><div class="symbol" id="weatherIcon"></div></div>
+  <p class="sub" id="wind"></p>
+  <div class="hours" id="hours"></div>
+  <div class="days" id="days"></div>
+  <p class="status" id="weatherStatus" role="status"></p>
+  <p class="muted"><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Dati Open-Meteo · CC BY 4.0</a></p>
+ </section>
+ <section class="card">
+  <h2>Carico · Intervals.icu</h2>
+  <div class="metrics">
+   <div class="metric"><span class="muted">Fitness</span><strong class="accent" id="fitness">—</strong></div>
+   <div class="metric"><span class="muted">Fatigue</span><strong id="fatigue">—</strong></div>
+   <div class="metric"><span class="muted">Form*</span><strong id="form">—</strong></div>
+  </div>
+  <svg class="chart" id="chart" viewBox="0 0 300 62" preserveAspectRatio="none" role="img" aria-label="Andamento fitness e fatigue"></svg>
+  <p class="muted">42 giorni · <span class="accent">Fitness</span> / <span style="color:#ffba76">Fatigue</span> · *Fitness − Fatigue</p>
+  <p class="status" id="intervalStatus" role="status">Inserisci la chiave in Impostazioni.</p>
+ </section>
+</div>
+<div class="row">
+ <section class="card">
+  <h2>Allenamenti</h2>
+  <p class="muted">Corsa da lunedì</p>
+  <div class="metrics" style="margin:5px 0 8px">
+   <div class="metric"><strong id="weekKm">—</strong><span class="muted">km</span></div>
+   <div class="metric"><strong id="weekElev">—</strong><span class="muted">m D+</span></div>
+   <div class="metric"><strong id="restHR">—</strong><span class="muted">FC riposo</span></div>
+   <div class="metric"><strong id="hrv">—</strong><span class="muted">HRV ms</span></div>
+  </div>
+  <p class="muted" id="wellnessDate"></p>
+  <p class="sub" id="lastActivity" style="margin:6px 0">Ultima attività · —</p>
+  <ul id="workouts"><li class="muted">Collega Intervals.icu per vedere il calendario.</li></ul>
+  <p class="status" id="activityStatus" role="status"></p>
+ </section>
+ <section class="card">
+  <h2>Notizie</h2>
+  <p class="muted" id="newsSource">Hacker News · tecnologia, inglese</p>
+  <ul id="news"><li class="muted">Caricamento…</li></ul>
+  <p class="status" id="newsStatus" role="status"></p>
+ </section>
+</div>
+<footer>
+ <div class="actions"><button id="refresh" type="button">Aggiorna</button><button id="openSettings" type="button">Impostazioni</button></div>
+ <span>Auto · 10 min</span>
+</footer>
+<script>
+(function(){
+"use strict";
+function el(id){return document.getElementById(id);}
+function put(id,v){el(id).textContent=v;}
+function pad(n){return n<10?"0"+n:String(n);}
+function dateStr(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function shift(d,n){var t=new Date(d.getFullYear(),d.getMonth(),d.getDate());t.setDate(t.getDate()+n);return t;}
+function stamp(){var d=new Date();return pad(d.getHours())+":"+pad(d.getMinutes());}
+function clock(){var d=new Date();put("clock",stamp());put("day",["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"][d.getDay()]+" "+pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear());}
+function status(id,msg,bad){put(id,msg);el(id).className="status"+(bad?" error":"");}
+function num(v){return typeof v==="number"&&isFinite(v);}
+function fmt(v,d){return num(v)?v.toFixed(d||0).replace(".",","):"—";}
+function get(url,auth,cb){
+ var x=new XMLHttpRequest(),done=false;
+ function finish(err,data){if(done)return;done=true;cb(err,data);}
+ try{
+  x.open("GET",url,true);x.timeout=20000;
+  if(auth)x.setRequestHeader("Authorization","Basic "+btoa("API_KEY:"+auth));
+  x.onload=function(){if(x.status<200||x.status>=300){finish("HTTP "+x.status);return;}try{finish(null,JSON.parse(x.responseText));}catch(e){finish("Risposta non valida");}};
+  x.onerror=function(){finish("Rete o CORS");};x.ontimeout=function(){finish("Timeout");};x.send();
+ }catch(e){finish("Richiesta non riuscita");}
+}
+function raw(url,cb){
+ var x=new XMLHttpRequest(),done=false;
+ function end(e,t){if(!done){done=true;cb(e,t);}}
+ try{x.open("GET",url,true);x.timeout=20000;x.onload=function(){if(x.status>=200&&x.status<300)end(null,x.responseText);else end("HTTP "+x.status);};x.onerror=function(){end("Rete o CORS");};x.ontimeout=function(){end("Timeout");};x.send();}catch(e){end("Richiesta non riuscita");}
+}
+function safeLink(url){if(typeof url!=="string"||!/^https?:\/\//i.test(url))return "";try{var a=document.createElement("a");a.href=url;return (a.protocol==="https:"||a.protocol==="http:")?a.href:"";}catch(e){return "";}}
+function list(id,items){
+ var root=el(id);root.textContent="";
+ items.forEach(function(item){var li=document.createElement("li"),url=safeLink(item.url||"");
+  if(url){var a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=item.title;li.appendChild(a);}
+  else li.textContent=item.title;
+  root.appendChild(li);
+ });
+}
+function weatherCode(c){
+ if(c===0)return ["Sereno","☀"];
+ if(c===1||c===2)return ["Parzialmente nuvoloso","🌤"];
+ if(c===3)return ["Coperto","☁"];
+ if(c===45||c===48)return ["Nebbia","≋"];
+ if(c>=51&&c<=67)return ["Pioggia","🌧"];
+ if(c>=71&&c<=77)return ["Neve","❄"];
+ if(c>=80&&c<=82)return ["Rovesci","🌧"];
+ if(c===85||c===86)return ["Neve","❄"];
+ if(c>=95)return ["Temporale","⛈"];
+ return ["Condizioni n/d",""];
+}
+function weather(){
+ var url="https://api.open-meteo.com/v1/forecast?latitude=43.353&longitude=12.577&timezone=Europe%2FRome&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability&daily=temperature_2m_max,temperature_2m_min,weather_code&forecast_days=3";
+ get(url,null,function(err,w){
+  if(err||!w||!w.current||!w.hourly||!w.daily){status("weatherStatus","Meteo non aggiornato · "+(err||"dati assenti"),true);return;}
+  var c=w.current, desc=weatherCode(c.weather_code);
+  put("temp",fmt(c.temperature_2m)+"°");put("condition",desc[0]+" · percepiti "+fmt(c.apparent_temperature)+"°");put("weatherIcon",desc[1]);
+  put("wind","Vento "+fmt(c.wind_speed_10m)+" km/h");
+  var hour=c.time.slice(0,13)+":00",i=w.hourly.time.indexOf(hour),hours=el("hours");hours.textContent="";
+  if(i>=0)for(var j=i;j<Math.min(i+10,w.hourly.time.length);j+=2){
+   var h=document.createElement("div");h.className="hour";
+   var t=document.createElement("span");t.className="muted";t.textContent=w.hourly.time[j].slice(11,16);h.appendChild(t);
+   var s=document.createElement("strong");s.textContent=fmt(w.hourly.temperature_2m[j])+"°";h.appendChild(s);
+   var p=document.createElement("span");p.className="muted";p.textContent="☂ "+fmt(w.hourly.precipitation_probability[j])+"%";h.appendChild(p);hours.appendChild(h);
+  }
+  var days=el("days");days.textContent="";
+  w.daily.time.forEach(function(d,k){
+   var n=document.createElement("div");n.className="day";
+   var a=document.createElement("span");a.className="muted";a.textContent=k===0?"Oggi":d.slice(8,10)+"/"+d.slice(5,7);n.appendChild(a);
+   var b=document.createElement("strong");b.textContent=weatherCode(w.daily.weather_code[k])[1]+" "+fmt(w.daily.temperature_2m_min[k])+"° / "+fmt(w.daily.temperature_2m_max[k])+"°";n.appendChild(b);days.appendChild(n);
+  });
+  status("weatherStatus","Aggiornato "+stamp(),false);
+ });
+}
+var settings={key:"",feed:"hn",rss:"",proxy:false},generation=0,lastNews=0;
+function load(){
+ try{var s=JSON.parse(localStorage.getItem("gubbioDashboard")||"{}");settings.key=typeof s.key==="string"?s.key:"";settings.feed=s.feed==="rss"?"rss":"hn";settings.rss=typeof s.rss==="string"?s.rss:"";settings.proxy=s.proxy===true;}catch(e){}
+}
+function save(remember){
+ try{localStorage.setItem("gubbioDashboard",JSON.stringify({key:remember?settings.key:"",feed:settings.feed,rss:settings.rss,proxy:settings.proxy}));return true;}catch(e){return false;}
+}
+function fill(){
+ el("key").value=settings.key;el("remember").checked=!!settings.key;
+ el("feed").value=settings.feed;el("rssUrl").value=settings.rss;el("proxy").checked=settings.proxy;toggleFeed();
+}
+function toggleFeed(){el("rssOptions").hidden=el("feed").value!=="rss";}
+function resetSport(){
+ ["fitness","fatigue","form","weekKm","weekElev","restHR","hrv"].forEach(function(id){put(id,"—");});
+ put("wellnessDate","");put("lastActivity","Ultima attività · —");el("chart").textContent="";
+ list("workouts",[{title:settings.key?"Caricamento calendario…":"Collega Intervals.icu per vedere il calendario."}]);
+ status("activityStatus","",false);status("intervalStatus",settings.key?"Caricamento…":"Inserisci la chiave in Impostazioni.",false);
+}
+function chart(rows){
+ var svg=el("chart"),ns="http://www.w3.org/2000/svg";svg.textContent="";
+ var vals=[];rows.forEach(function(r){if(num(r.ctl))vals.push(r.ctl);if(num(r.atl))vals.push(r.atl);});
+ if(!vals.length)return;
+ var max=Math.max.apply(Math,vals),min=Math.min.apply(Math,vals),span=Math.max(1,max-min);
+ function draw(field,color){
+  var points=[];
+  function flush(){if(points.length>1){var p=document.createElementNS(ns,"polyline");p.setAttribute("points",points.join(" "));p.setAttribute("fill","none");p.setAttribute("stroke",color);p.setAttribute("stroke-width","2");p.setAttribute("vector-effect","non-scaling-stroke");svg.appendChild(p);}points=[];}
+  rows.forEach(function(r,i){var v=r[field];if(!num(v)){flush();return;}points.push((4+292*i/Math.max(1,rows.length-1)).toFixed(1)+","+(58-54*(v-min)/span).toFixed(1));});flush();
+ }
+ draw("atl","#ffba76");draw("ctl","#61d6c3");
+}
+function intervals(){
+ var key=settings.key,g=++generation;if(!key)return;
+ var now=new Date(),today=dateStr(now),base="https://intervals.icu/api/v1/athlete/0/";
+ function request(path,cb){get(base+path,key,function(e,d){if(g===generation)cb(e,d);});}
+ function range(a,b){return "?oldest="+dateStr(a)+"&newest="+dateStr(b);}
+ status("intervalStatus","Aggiornamento…",false);status("activityStatus","Aggiornamento…",false);
+ request("wellness"+range(shift(now,-41),now),function(e,data){
+  if(e||!Array.isArray(data)){status("intervalStatus","Intervals non aggiornato · "+(e||"dati assenti"),true);return;}
+  var rows=data.filter(function(r){return r&&typeof r.id==="string"&&r.id<=today;}).sort(function(a,b){return a.id.localeCompare(b.id);});
+  var loadRows=rows.filter(function(r){return num(r.ctl)&&num(r.atl);});
+  if(loadRows.length){var r=loadRows[loadRows.length-1];put("fitness",fmt(r.ctl,1));put("fatigue",fmt(r.atl,1));put("form",fmt(r.ctl-r.atl,1));chart(rows);status("intervalStatus","Carico al "+r.id+" · "+stamp(),false);}
+  else{["fitness","fatigue","form"].forEach(function(id){put(id,"—");});el("chart").textContent="";status("intervalStatus","Carico non disponibile",false);}
+  var recent=rows.filter(function(r){return r.id>=dateStr(shift(now,-6))&&(num(r.restingHR)||num(r.hrv));});
+  if(recent.length){var w=recent[recent.length-1];put("restHR",fmt(w.restingHR));put("hrv",fmt(w.hrv));put("wellnessDate","Wellness al "+w.id);}
+  else{put("restHR","—");put("hrv","—");put("wellnessDate","Wellness non disponibile negli ultimi 7 giorni");}
+ });
+ var monday=shift(now,-((now.getDay()+6)%7));
+ request("activities"+range(shift(now,-14),now),function(e,data){
+  if(e||!Array.isArray(data)){status("activityStatus","Attività non aggiornate · "+(e||"dati assenti"),true);return;}
+  var all=data.filter(function(a){return a&&a.start_date_local;}).sort(function(a,b){return b.start_date_local.localeCompare(a.start_date_local);});
+  var last=all[0];
+  if(last){var d=last.start_date_local.slice(0,10),details=[d.slice(8,10)+"/"+d.slice(5,7),last.name||last.type||"Attività"];
+   if(num(last.distance)&&last.distance>0)details.push(fmt(last.distance/1000,1)+" km");
+   if(num(last.average_heartrate)&&last.average_heartrate>0)details.push(fmt(last.average_heartrate)+" bpm");
+   put("lastActivity","Ultima · "+details.join(" · "));
+  }else put("lastActivity","Nessuna attività negli ultimi 15 giorni.");
+  var runs=all.filter(function(a){return /run/i.test(a.type||"")&&a.start_date_local.slice(0,10)>=dateStr(monday)&&a.start_date_local.slice(0,10)<=today;}),dist=0,elev=0,hasDist=false,hasElev=false;
+  runs.forEach(function(a){if(num(a.distance)){dist+=a.distance;hasDist=true;}if(num(a.total_elevation_gain)){elev+=a.total_elevation_gain;hasElev=true;}});
+  put("weekKm",runs.length?(hasDist?fmt(dist/1000,1):"—"):"0");put("weekElev",runs.length?(hasElev?fmt(elev):"—"):"0");
+  status("activityStatus","Settimana aggiornata "+stamp(),false);
+ });
+ request("events"+range(now,shift(now,2)),function(e,data){
+  if(e||!Array.isArray(data)){list("workouts",[{title:"Calendario non disponibile · "+(e||"dati assenti")}]);return;}
+  var events=data.filter(function(a){return a&&(a.category==="WORKOUT"||a.category==="RACE")&&a.start_date_local&&a.start_date_local.slice(0,10)>=today;}).sort(function(a,b){return a.start_date_local.localeCompare(b.start_date_local);});
+  if(!events.length){list("workouts",[{title:"Nessun allenamento pianificato nei prossimi 3 giorni."}]);return;}
+  list("workouts",events.slice(0,3).map(function(a){var d=a.start_date_local.slice(0,10);return {title:(d===today?"Oggi":d.slice(8,10)+"/"+d.slice(5,7))+" · "+(a.name||a.type||"Allenamento")};}));
+ });
+}
+function news(force){
+ if(!force&&Date.now()-lastNews<1800000)return;
+ lastNews=Date.now();
+ var mode=settings.feed;
+ if(mode==="hn"){
+  put("newsSource","Hacker News · tecnologia, inglese");
+  get("https://hacker-news.firebaseio.com/v0/topstories.json",null,function(e,ids){
+   if(settings.feed!==mode)return;
+   if(e||!Array.isArray(ids)){status("newsStatus","Notizie non aggiornate · "+(e||"dati assenti"),true);return;}
+   var results=[],pending=Math.min(5,ids.length);
+   if(!pending){list("news",[{title:"Nessuna notizia disponibile."}]);return;}
+   for(var i=0;i<Math.min(5,ids.length);i++)(function(k){
+    get("https://hacker-news.firebaseio.com/v0/item/"+ids[k]+".json",null,function(err,item){
+     if(!err&&item&&item.title)results[k]={title:item.title,url:safeLink(item.url||"")||"https://news.ycombinator.com/item?id="+item.id};
+     pending--;if(!pending&&settings.feed===mode){var valid=results.filter(function(v){return !!v;});list("news",valid.length?valid:[{title:"Notizie non disponibili."}]);status("newsStatus",valid.length?"Aggiornato "+stamp():"Notizie non disponibili",!valid.length);}
+    });
+   })(i);
+  });
+ }else{
+  var url=settings.rss,proxy=settings.proxy;
+  put("newsSource","Feed personalizzato");
+  if(!/^https:\/\//i.test(url)){status("newsStatus","Inserisci un URL HTTPS in Impostazioni.",true);return;}
+  if(proxy){
+   get("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(url),null,function(e,data){
+    if(settings.feed!==mode||settings.rss!==url)return;
+    if(e||!data||data.status!=="ok"||!Array.isArray(data.items)){status("newsStatus","Convertitore non disponibile · "+(e||"risposta non valida"),true);return;}
+    list("news",data.items.slice(0,5).map(function(i){return {title:i.title||"Senza titolo",url:i.link};}));status("newsStatus","Aggiornato "+stamp(),false);
+   });
+  }else raw(url,function(e,txt){
+   if(settings.feed!==mode||settings.rss!==url)return;
+   if(e){status("newsStatus","Feed non accessibile · "+e+" (possibile CORS)",true);return;}
+   try{
+    var doc=new DOMParser().parseFromString(txt,"application/xml"),nodes=doc.getElementsByTagName("item");
+    if(!nodes.length)nodes=doc.getElementsByTagName("entry");
+    var items=[];
+    for(var i=0;i<Math.min(nodes.length,5);i++){
+     var n=nodes[i],title=n.getElementsByTagName("title")[0],links=n.getElementsByTagName("link"),link="";
+     for(var j=0;j<links.length;j++){if(!links[j].getAttribute("rel")||links[j].getAttribute("rel")==="alternate"){link=links[j].getAttribute("href")||links[j].textContent;break;}}
+     if(title)items.push({title:title.textContent,url:link});
+    }
+    if(!items.length)throw Error("empty");list("news",items);status("newsStatus","Aggiornato "+stamp(),false);
+   }catch(ex){status("newsStatus","Formato feed non riconosciuto",true);}
+  });
+ }
+}
+function refresh(force){weather();intervals();news(force);}
+el("openSettings").onclick=function(){el("settings").hidden=!el("settings").hidden;if(!el("settings").hidden)fill();};
+el("feed").onchange=toggleFeed;
+el("config").onsubmit=function(e){
+ e.preventDefault();var rss=el("rssUrl").value.trim(),key=el("key").value.trim(),mode=el("feed").value;
+ if(key&&!/^[\x21-\x7e]+$/.test(key)){put("configStatus","Chiave non valida.");return;}
+ if(mode==="rss"&&!/^https:\/\/[^\s]+$/i.test(rss)){put("configStatus","Inserisci un URL HTTPS valido.");return;}
+ settings={key:key,feed:mode,rss:rss,proxy:el("proxy").checked};
+ generation++;lastNews=0;var ok=save(el("remember").checked);resetSport();
+ put("configStatus",ok?"Impostazioni aggiornate.":"Salvataggio locale non disponibile.");
+ el("settings").hidden=true;refresh(true);
+};
+el("forget").onclick=function(){settings.key="";generation++;save(false);el("key").value="";el("remember").checked=false;resetSport();put("configStatus","Chiave rimossa.");};
+el("refresh").onclick=function(){refresh(true);};
+load();fill();resetSport();clock();refresh(false);
+setInterval(clock,1000);setInterval(function(){refresh(false);},600000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden){clock();refresh(false);}});
+})();
+</script>
+</body>
+</html>
