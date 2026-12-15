@@ -421,7 +421,7 @@ var stations={
 var audio=el("audio"),active="",wantPlay=false;
 function radioSelect(){
  var id=el("station").value,s=stations[id]||stations.groove;
- wantPlay=false;audio.pause();audio.removeAttribute("src");audio.load();active="";
+ wantPlay=false;audio.pause();if(audio.hasAttribute("src")){audio.removeAttribute("src");audio.load();}active="";
  put("stationName",s.name);put("stationDesc",s.desc);put("play","▶ Play");put("radioStatus","In pausa");
  el("customRadio").hidden=id!=="custom";
  if(id!=="custom")try{localStorage.setItem("gubbioStation",id);}catch(e){}
@@ -441,7 +441,7 @@ audio.addEventListener("playing",function(){if(wantPlay)put("radioStatus","In ri
 audio.addEventListener("waiting",function(){if(wantPlay)put("radioStatus","Connessione…");});
 audio.addEventListener("error",function(){if(wantPlay){wantPlay=false;put("play","▶ Play");put("radioStatus","Stream non disponibile.");}});
 audio.addEventListener("ended",function(){wantPlay=false;put("play","▶ Play");put("radioStatus","Stream terminato.");});
-audio.addEventListener("pause",function(){if(!wantPlay){put("play","▶ Play");put("radioStatus","In pausa");}});
+audio.addEventListener("pause",function(){if(wantPlay&&!audio.error){wantPlay=false;put("play","▶ Play");put("radioStatus","In pausa");}});
 el("station").onchange=radioSelect;el("play").onclick=radioPlay;
 el("setStream").onclick=function(){
  var rawUrl=el("streamUrl").value.trim();
