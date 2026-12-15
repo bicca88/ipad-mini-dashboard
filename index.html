@@ -5,129 +5,177 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="theme-color" content="#101722">
+<meta name="theme-color" content="#101923">
 <title>Gubbio · Dashboard</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#101722;color:#edf3fa;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
-body{padding:18px 22px 12px}
-header,.row,.between,.metrics,.hours,.days{display:flex;align-items:center}
-header,.between{justify-content:space-between}
+html,body{margin:0;min-height:100%;background:#101923;color:#ecf3f5;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{padding:18px 24px 12px}
+h1,h2,h3,p{margin:0}
+header,.flex,.spread,.metrics,.hours,.days,footer{display:flex;align-items:center}
+.spread,footer{justify-content:space-between}
 header{margin-bottom:16px}
-h1,h2,p{margin:0}
-h1{font-size:27px;font-weight:650;letter-spacing:-.7px}
-h2{font-size:15px;text-transform:uppercase;letter-spacing:1.5px;color:#93acc3;font-weight:600;margin-bottom:12px}
-.sub,.muted,footer{color:#9eafc1;font-size:13px;line-height:1.4}
-#clock{font-size:42px;font-weight:600;letter-spacing:-2px;line-height:1}
-#date{text-align:right}
-.row{align-items:stretch;margin-bottom:12px}
-.card{min-width:0;background:#1a2533;border:1px solid #2d3d50;border-radius:16px;padding:17px 19px;flex:1}
+.brand{display:flex;align-items:center}
+.mark{width:42px;height:42px;border-radius:13px;background:#193b42;border:1px solid #32636a;display:flex;align-items:center;justify-content:center;margin-right:12px}
+.mark svg{width:26px;height:26px}
+.eyebrow,h2{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:#83c9bf}
+h1{font-size:27px;font-weight:650;letter-spacing:-.8px;line-height:1.13}
+#clock{font-size:39px;font-weight:600;letter-spacing:-2px;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
+#day{text-align:right}
+.muted,.sub,.status,footer{color:#a7bac7;font-size:13px;line-height:1.4}
+.sub{margin-top:3px}
+.row{display:flex;align-items:stretch;margin-bottom:12px}
+.card{min-width:0;background:#192733;border:1px solid #30414d;border-radius:17px;padding:17px 19px;flex:1}
 .row .card+.card{margin-left:12px}
-.big{font-size:48px;line-height:1;font-weight:600;letter-spacing:-2px}
-.accent{color:#61d6c3}
-.hours,.days,.metrics{justify-content:space-between;align-items:stretch}
-.hours{margin-top:14px;border-top:1px solid #344356;padding-top:10px}
+.weather{flex:1.02}.training{flex:1.25}.garmin{flex:1.25}.radio{flex:1.02}
+h2{margin-bottom:12px}
+.big{font-size:48px;font-weight:600;letter-spacing:-2.5px;line-height:1}
+.accent{color:#6bdfc7}.amber{color:#ffc081}
+.weather-icon{font-size:36px;color:#b8e3df;line-height:1}
+.hours,.days{justify-content:space-between}
+.hours{border-top:1px solid #344650;margin-top:12px;padding-top:9px}
 .hour,.day,.metric{min-width:0}
-.hour,.day{text-align:center;flex:1}
-.hour strong,.day strong{display:block;font-size:17px;margin:3px 0}
-.symbol{font-size:21px;line-height:1.3}
-.days{margin-top:10px}
+.hour,.day{flex:1;text-align:center}
+.hour strong,.day strong{display:block;font-size:15px;margin:2px 0}
+.days{margin-top:10px;padding-top:8px;border-top:1px solid #344650}
+.metrics{align-items:flex-start;justify-content:space-between}
 .metric{flex:1}
-.metric strong{font-size:28px;display:block;letter-spacing:-1px}
-.chart{width:100%;height:62px;display:block;margin-top:8px}
-ul{padding:0;margin:0;list-style:none}
-li{padding:8px 0;border-bottom:1px solid #344356;font-size:15px;line-height:1.3}
+.metric strong{display:block;font-size:27px;font-weight:600;letter-spacing:-1px;line-height:1.15;font-variant-numeric:tabular-nums}
+.metric .muted{display:block;font-size:12px}
+.chart{width:100%;height:49px;display:block;margin:7px 0 2px}
+.legend{font-size:11px;color:#a7bac7}
+.status{font-size:11px;margin-top:7px}
+.error{color:#ffcb87}
+.health-grid{display:flex;flex-wrap:wrap;margin:-4px}
+.health-item{width:33.333%;padding:5px 4px}
+.health-item strong{display:block;font-size:25px;line-height:1.15;font-weight:600;letter-spacing:-.8px}
+.health-item .muted{font-size:12px}
+.pill{display:inline-block;border:1px solid #42615f;background:#203d40;color:#a1e5d7;border-radius:20px;padding:3px 9px;font-size:11px;white-space:nowrap}
+ul{list-style:none;padding:0;margin:0}
+li{padding:7px 0;border-bottom:1px solid #344650;font-size:15px;line-height:1.3}
 li:last-child{border:0}
-a{color:#a5d9ff;text-decoration:none}
+a{color:#a7d9f6;text-decoration:none}
 button,input,select{font:inherit}
-button{color:#edf3fa;background:#26384b;border:1px solid #42576e;border-radius:9px;padding:8px 12px;cursor:pointer}
-button:focus,a:focus,input:focus,select:focus{outline:2px solid #61d6c3}
+button,select{cursor:pointer}
+button{color:#eaf3f3;background:#263a46;border:1px solid #425966;border-radius:10px;padding:9px 13px}
+button.primary{background:#75ddc7;color:#102624;border-color:#75ddc7;font-weight:700}
+button:focus,a:focus,input:focus,select:focus{outline:2px solid #75ddc7}
+input[type=text],input[type=password],select{width:100%;color:#eaf3f3;background:#101923;border:1px solid #455b69;border-radius:9px;padding:9px}
+label{display:block;font-size:14px;color:#c5d5dc;margin:10px 0 4px}
+input[type=checkbox]{vertical-align:middle}
+.radio-art{width:52px;height:52px;border-radius:13px;background:linear-gradient(135deg,#367e78,#24454e);display:flex;align-items:center;justify-content:center;margin-right:12px;flex-shrink:0}
+.radio-art svg{width:30px;height:30px}
+#stationName{font-size:21px;font-weight:600;letter-spacing:-.5px}
+.player-controls{display:flex;align-items:center;margin-top:10px}
+.player-controls button{margin-right:8px}
+#play{min-width:86px}
+#station{margin-top:10px}
+#settings{margin-bottom:12px}
+.settings-grid{display:flex;align-items:flex-start}
+.settings-col{flex:1;min-width:0}
+.settings-col+.settings-col{margin-left:16px}
 .actions{display:flex;align-items:center}
 .actions button+button{margin-left:8px}
-footer{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
-.status{font-size:12px;color:#b1bfce;margin-top:8px}
-.error{color:#ffcb87}
-#settings{margin-bottom:14px}
-label{display:block;font-size:14px;margin:10px 0 4px;color:#c7d5e4}
-input[type=text],input[type=password],select{width:100%;background:#101722;color:#edf3fa;border:1px solid #455970;border-radius:8px;padding:9px}
-input[type=checkbox]{vertical-align:middle}
+footer{margin-top:8px}
+.news-card{width:100%}
 [hidden]{display:none!important}
-@media(min-width:1000px){body{padding:22px 30px 14px}.card{padding:21px 23px}.row{margin-bottom:16px}header{margin-bottom:20px}}
-@media(max-width:700px){body{padding:12px}.row{display:block}.row .card+.card{margin:10px 0 0}.card{padding:14px}#clock{font-size:32px}h1{font-size:21px}.actions{display:block}.actions button+button{margin:4px 0 0}}
+@media(min-width:1000px){body{padding:20px 30px 12px}.card{padding:19px 22px}.row{margin-bottom:14px}}
+@media(max-width:700px){body{padding:12px}.row,.settings-grid{display:block}.row .card+.card,.settings-col+.settings-col{margin:10px 0 0}.card{padding:14px}#clock{font-size:30px}h1{font-size:21px}.mark{width:34px;height:34px}.actions button{padding:7px}}
 </style>
 </head>
 <body>
 <header>
- <div><h1>Gubbio <span class="accent">·</span> Dashboard</h1><p class="sub">Meteo e allenamento</p></div>
- <div id="date"><div id="clock">--:--</div><div class="sub" id="day"></div></div>
+ <div class="brand"><div class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24 L12 10 L18 18 L23 11 L30 24 Z" fill="none" stroke="#75ddc7" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+ <div><p class="eyebrow">Centro informazioni</p><h1>Gubbio Dashboard</h1></div></div>
+ <div class="flex"><button id="openSettings" type="button" aria-label="Impostazioni" style="margin-right:14px">⚙</button><div><div id="clock">--:--</div><p id="day" class="muted"></p></div></div>
 </header>
 <section class="card" id="settings" hidden>
  <h2>Impostazioni</h2>
  <form id="config">
-  <label for="key">Chiave personale Intervals.icu</label>
-  <input id="key" type="password" autocomplete="off" placeholder="Incolla la chiave API">
-  <label><input id="remember" type="checkbox"> Ricorda la chiave su questo dispositivo</label>
-  <p class="muted">La chiave salvata nel browser può essere letta da chi accede al dispositivo o da codice della pagina.</p>
-  <label for="feed">Notizie</label>
-  <select id="feed"><option value="hn">Hacker News · tecnologia, inglese</option><option value="rss">Feed RSS / Atom personalizzato</option></select>
-  <div id="rssOptions" hidden>
-   <label for="rssUrl">URL HTTPS del feed pubblico</label>
-   <input id="rssUrl" type="text" placeholder="https://...">
-   <label><input id="proxy" type="checkbox"> Usa il convertitore esterno rss2json</label>
-   <p class="muted">Se attivo, l'indirizzo del feed viene inviato a rss2json.com. Non usare feed privati o con credenziali.</p>
+ <div class="settings-grid">
+  <div class="settings-col">
+   <h3>Intervals.icu</h3>
+   <label for="key">Chiave API personale</label><input id="key" type="password" autocomplete="off">
+   <label><input id="remember" type="checkbox"> Ricorda la chiave su questo dispositivo</label>
+   <p class="muted">Il browser invia la chiave solo a Intervals.icu.</p>
+   <h3 style="margin-top:14px">Notizie</h3>
+   <label for="feed">Fonte</label><select id="feed"><option value="hn">Hacker News · tecnologia</option><option value="rss">RSS / Atom personalizzato</option></select>
+   <div id="rssOptions" hidden><label for="rssUrl">URL HTTPS pubblico del feed</label><input id="rssUrl" type="text" placeholder="https://...">
+   <label><input id="proxy" type="checkbox"> Usa rss2json.com</label><p class="muted">Il convertitore riceve l'indirizzo del feed. Evita URL privati.</p></div>
   </div>
-  <p style="margin-top:12px"><button type="submit">Salva e aggiorna</button> <button type="button" id="forget">Rimuovi chiave salvata</button></p>
-  <p class="status" id="configStatus" role="status"></p>
+  <div class="settings-col">
+   <h3>Garmin Connect</h3>
+   <p class="muted">Serve un Worker personale. <a href="https://github.com/bicca88/ipad-mini-dashboard/blob/main/GARMIN_SETUP.md" target="_blank" rel="noopener noreferrer">Guida alla configurazione</a></p>
+   <label for="workerUrl">Indirizzo HTTPS del Worker</label><input id="workerUrl" type="text" placeholder="https://nome.account.workers.dev">
+   <label for="workerToken">Token della dashboard</label><input id="workerToken" type="password" autocomplete="off">
+   <label><input id="rememberGarmin" type="checkbox"> Ricorda il token su questo dispositivo</label>
+   <p class="muted">Usa un token distinto dalla chiave Garmin. Il token salvato è leggibile da chi accede al browser.</p>
+  </div>
+ </div>
+ <div class="actions" style="margin-top:12px"><button class="primary" type="submit">Salva</button><button type="button" id="forget">Rimuovi credenziali</button><button type="button" id="closeSettings">Chiudi</button></div>
+ <p class="status" id="configStatus" role="status"></p>
  </form>
 </section>
 <div class="row">
- <section class="card">
+ <section class="card weather">
   <h2>Meteo · Gubbio</h2>
-  <div class="between"><div><span class="big" id="temp">—</span><p id="condition" class="muted">Caricamento…</p></div><div class="symbol" id="weatherIcon"></div></div>
-  <p class="sub" id="wind"></p>
-  <div class="hours" id="hours"></div>
-  <div class="days" id="days"></div>
-  <p class="status" id="weatherStatus" role="status"></p>
-  <p class="muted"><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Dati Open-Meteo · CC BY 4.0</a></p>
+  <div class="spread"><div><div class="big" id="temp">—</div><p class="sub" id="condition">Caricamento…</p></div><div class="weather-icon" id="weatherIcon"></div></div>
+  <p class="muted" id="wind"></p><p class="muted" id="sunTimes"></p>
+  <div class="hours" id="hours"></div><div class="days" id="days"></div>
+  <p class="status"><span id="weatherStatus" role="status"></span> · <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></p>
  </section>
- <section class="card">
-  <h2>Carico · Intervals.icu</h2>
+ <section class="card training">
+  <h2>Allenamento · Intervals.icu</h2>
   <div class="metrics">
-   <div class="metric"><span class="muted">Fitness</span><strong class="accent" id="fitness">—</strong></div>
-   <div class="metric"><span class="muted">Fatigue</span><strong id="fatigue">—</strong></div>
-   <div class="metric"><span class="muted">Form*</span><strong id="form">—</strong></div>
+   <div class="metric"><strong class="accent" id="fitness">—</strong><span class="muted">Fitness</span></div>
+   <div class="metric"><strong class="amber" id="fatigue">—</strong><span class="muted">Fatigue</span></div>
+   <div class="metric"><strong id="form">—</strong><span class="muted">Form*</span></div>
+   <div class="metric"><strong id="weekKm">—</strong><span class="muted">km / sett.</span></div>
   </div>
   <svg class="chart" id="chart" viewBox="0 0 300 62" preserveAspectRatio="none" role="img" aria-label="Andamento fitness e fatigue"></svg>
-  <p class="muted">42 giorni · <span class="accent">Fitness</span> / <span style="color:#ffba76">Fatigue</span> · *Fitness − Fatigue</p>
-  <p class="status" id="intervalStatus" role="status">Inserisci la chiave in Impostazioni.</p>
+  <p class="legend">42 giorni · <span class="accent">Fitness</span> / <span class="amber">Fatigue</span> · *Fitness − Fatigue</p>
+  <p class="sub" id="elevationLine">Dislivello corsa settimanale · <span id="weekElev">—</span> m</p>
+  <p class="sub" id="lastActivity">Ultima attività · —</p>
+  <ul id="workouts"></ul>
+  <p class="status" id="intervalStatus" role="status"></p><p class="status" id="activityStatus" role="status"></p>
+  <span hidden id="restHR"></span><span hidden id="hrv"></span><span hidden id="wellnessDate"></span>
  </section>
 </div>
 <div class="row">
- <section class="card">
-  <h2>Allenamenti</h2>
-  <p class="muted">Corsa da lunedì</p>
-  <div class="metrics" style="margin:5px 0 8px">
-   <div class="metric"><strong id="weekKm">—</strong><span class="muted">km</span></div>
-   <div class="metric"><strong id="weekElev">—</strong><span class="muted">m D+</span></div>
-   <div class="metric"><strong id="restHR">—</strong><span class="muted">FC riposo</span></div>
-   <div class="metric"><strong id="hrv">—</strong><span class="muted">HRV ms</span></div>
+ <section class="card garmin">
+  <div class="spread"><h2>Recupero · Garmin</h2><span class="pill" id="garminBadge">Da collegare</span></div>
+  <div class="health-grid">
+   <div class="health-item"><strong class="accent" id="bodyBattery">—</strong><span class="muted">Body Battery / 100</span></div>
+   <div class="health-item"><strong id="sleep">—</strong><span class="muted">Sonno</span></div>
+   <div class="health-item"><strong id="sleepScore">—</strong><span class="muted">Punteggio sonno</span></div>
+   <div class="health-item"><strong id="gHrv">—</strong><span class="muted">HRV notturna · ms</span></div>
+   <div class="health-item"><strong id="gRest">—</strong><span class="muted">FC riposo · bpm</span></div>
+   <div class="health-item"><strong id="gStress">—</strong><span class="muted">Stress medio</span></div>
   </div>
-  <p class="muted" id="wellnessDate"></p>
-  <p class="sub" id="lastActivity" style="margin:6px 0">Ultima attività · —</p>
-  <ul id="workouts"><li class="muted">Collega Intervals.icu per vedere il calendario.</li></ul>
-  <p class="status" id="activityStatus" role="status"></p>
+  <p class="sub">Passi oggi · <strong id="steps">—</strong></p>
+  <p class="status" id="garminStatus" role="status">Collega il Worker personale nelle impostazioni.</p>
  </section>
- <section class="card">
-  <h2>Notizie</h2>
-  <p class="muted" id="newsSource">Hacker News · tecnologia, inglese</p>
-  <ul id="news"><li class="muted">Caricamento…</li></ul>
-  <p class="status" id="newsStatus" role="status"></p>
+ <section class="card radio">
+  <h2>Radio · Player</h2>
+  <div class="flex">
+   <div class="radio-art"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13v6 M9 9v14 M14 4v24 M19 8v16 M24 11v10 M29 14v4" stroke="#c7fff0" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+   <div><p id="stationName">Groove Salad</p><p class="muted" id="stationDesc">Ambient · SomaFM</p></div>
+  </div>
+  <select id="station" aria-label="Stazione radio">
+   <option value="groove">Groove Salad</option><option value="beat">Beat Blender</option><option value="mission">Mission Control</option><option value="drone">Drone Zone</option><option value="custom">Stream personalizzato</option>
+  </select>
+  <div id="customRadio" hidden><label for="streamUrl">URL HTTPS diretto dello stream</label><input type="text" id="streamUrl" placeholder="https://.../stream.mp3"><button id="setStream" type="button" style="margin-top:6px">Imposta stream</button></div>
+  <div class="player-controls"><button class="primary" id="play" type="button">▶ Play</button><span class="muted" id="radioStatus" role="status">In pausa</span></div>
+  <audio id="audio" preload="none"></audio>
+  <p class="status"><a href="https://somafm.com/" target="_blank" rel="noopener noreferrer">SomaFM</a> · Riproduzione manuale su iPad</p>
  </section>
 </div>
-<footer>
- <div class="actions"><button id="refresh" type="button">Aggiorna</button><button id="openSettings" type="button">Impostazioni</button></div>
- <span>Auto · 10 min</span>
-</footer>
+<section class="card news-card">
+ <div class="spread"><h2>Notizie</h2><span class="muted" id="newsSource">Hacker News</span></div>
+ <ul id="news"><li class="muted">Caricamento…</li></ul>
+ <p class="status" id="newsStatus" role="status"></p>
+</section>
+<footer><div class="actions"><button id="refresh" type="button">Aggiorna</button></div><span>Auto · 10 min</span></footer>
 <script>
 (function(){
 "use strict";
@@ -167,23 +215,24 @@ function list(id,items){
 }
 function weatherCode(c){
  if(c===0)return ["Sereno","☀"];
- if(c===1||c===2)return ["Parzialmente nuvoloso","🌤"];
+ if(c===1||c===2)return ["Parzialmente nuvoloso","☁"];
  if(c===3)return ["Coperto","☁"];
  if(c===45||c===48)return ["Nebbia","≋"];
- if(c>=51&&c<=67)return ["Pioggia","🌧"];
+ if(c>=51&&c<=67)return ["Pioggia","☂"];
  if(c>=71&&c<=77)return ["Neve","❄"];
- if(c>=80&&c<=82)return ["Rovesci","🌧"];
+ if(c>=80&&c<=82)return ["Rovesci","☂"];
  if(c===85||c===86)return ["Neve","❄"];
- if(c>=95)return ["Temporale","⛈"];
+ if(c>=95)return ["Temporale","ϟ"];
  return ["Condizioni n/d",""];
 }
 function weather(){
- var url="https://api.open-meteo.com/v1/forecast?latitude=43.353&longitude=12.577&timezone=Europe%2FRome&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability&daily=temperature_2m_max,temperature_2m_min,weather_code&forecast_days=3";
+ var url="https://api.open-meteo.com/v1/forecast?latitude=43.353&longitude=12.577&timezone=Europe%2FRome&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability&daily=temperature_2m_max,temperature_2m_min,weather_code,sunrise,sunset&forecast_days=3";
  get(url,null,function(err,w){
   if(err||!w||!w.current||!w.hourly||!w.daily){status("weatherStatus","Meteo non aggiornato · "+(err||"dati assenti"),true);return;}
   var c=w.current, desc=weatherCode(c.weather_code);
   put("temp",fmt(c.temperature_2m)+"°");put("condition",desc[0]+" · percepiti "+fmt(c.apparent_temperature)+"°");put("weatherIcon",desc[1]);
   put("wind","Vento "+fmt(c.wind_speed_10m)+" km/h");
+  if(w.daily.sunrise&&w.daily.sunset)put("sunTimes","Alba "+w.daily.sunrise[0].slice(11,16)+" · Tramonto "+w.daily.sunset[0].slice(11,16));
   var hour=c.time.slice(0,13)+":00",i=w.hourly.time.indexOf(hour),hours=el("hours");hours.textContent="";
   if(i>=0)for(var j=i;j<Math.min(i+10,w.hourly.time.length);j+=2){
    var h=document.createElement("div");h.className="hour";
@@ -199,24 +248,6 @@ function weather(){
   });
   status("weatherStatus","Aggiornato "+stamp(),false);
  });
-}
-var settings={key:"",feed:"hn",rss:"",proxy:false},generation=0,lastNews=0;
-function load(){
- try{var s=JSON.parse(localStorage.getItem("gubbioDashboard")||"{}");settings.key=typeof s.key==="string"?s.key:"";settings.feed=s.feed==="rss"?"rss":"hn";settings.rss=typeof s.rss==="string"?s.rss:"";settings.proxy=s.proxy===true;}catch(e){}
-}
-function save(remember){
- try{localStorage.setItem("gubbioDashboard",JSON.stringify({key:remember?settings.key:"",feed:settings.feed,rss:settings.rss,proxy:settings.proxy}));return true;}catch(e){return false;}
-}
-function fill(){
- el("key").value=settings.key;el("remember").checked=!!settings.key;
- el("feed").value=settings.feed;el("rssUrl").value=settings.rss;el("proxy").checked=settings.proxy;toggleFeed();
-}
-function toggleFeed(){el("rssOptions").hidden=el("feed").value!=="rss";}
-function resetSport(){
- ["fitness","fatigue","form","weekKm","weekElev","restHR","hrv"].forEach(function(id){put(id,"—");});
- put("wellnessDate","");put("lastActivity","Ultima attività · —");el("chart").textContent="";
- list("workouts",[{title:settings.key?"Caricamento calendario…":"Collega Intervals.icu per vedere il calendario."}]);
- status("activityStatus","",false);status("intervalStatus",settings.key?"Caricamento…":"Inserisci la chiave in Impostazioni.",false);
 }
 function chart(rows){
  var svg=el("chart"),ns="http://www.w3.org/2000/svg";svg.textContent="";
@@ -313,24 +344,139 @@ function news(force){
   });
  }
 }
-function refresh(force){weather();intervals();news(force);}
-el("openSettings").onclick=function(){el("settings").hidden=!el("settings").hidden;if(!el("settings").hidden)fill();};
+var settings={key:"",feed:"hn",rss:"",proxy:false,worker:"",token:""},generation=0,lastNews=0;
+function load(){
+ try{
+  var s=JSON.parse(localStorage.getItem("gubbioDashboard")||"{}");
+  settings.key=typeof s.key==="string"?s.key:"";
+  settings.feed=s.feed==="rss"?"rss":"hn";settings.rss=typeof s.rss==="string"?s.rss:"";settings.proxy=s.proxy===true;
+  settings.worker=typeof s.worker==="string"?s.worker:"";settings.token=typeof s.token==="string"?s.token:"";
+  if(!workerOrigin(settings.worker)){settings.worker="";settings.token="";}
+  var station=localStorage.getItem("gubbioStation");if(station&&stations[station])el("station").value=station;
+ }catch(e){}
+}
+function save(){
+ try{
+  localStorage.setItem("gubbioDashboard",JSON.stringify({
+   key:el("remember").checked?settings.key:"",feed:settings.feed,rss:settings.rss,proxy:settings.proxy,
+   worker:settings.worker,token:el("rememberGarmin").checked?settings.token:""
+  }));return true;
+ }catch(e){return false;}
+}
+function fill(){
+ el("key").value=settings.key;el("remember").checked=!!settings.key;
+ el("feed").value=settings.feed;el("rssUrl").value=settings.rss;el("proxy").checked=settings.proxy;
+ el("workerUrl").value=settings.worker;el("workerToken").value=settings.token;el("rememberGarmin").checked=!!settings.token;
+ toggleFeed();
+}
+function toggleFeed(){el("rssOptions").hidden=el("feed").value!=="rss";}
+function resetSport(){
+ ["fitness","fatigue","form","weekKm","weekElev","restHR","hrv"].forEach(function(id){put(id,"—");});
+ put("wellnessDate","");put("lastActivity","Ultima attività · —");el("chart").textContent="";
+ list("workouts",[{title:settings.key?"Caricamento calendario…":"Collega Intervals.icu nelle impostazioni."}]);
+ status("activityStatus","",false);status("intervalStatus",settings.key?"Caricamento…":"Chiave Intervals.icu non configurata.",false);
+}
+function workerOrigin(s){
+ if(!s)return "";
+ try{
+  var u=new URL(s);
+  if(u.protocol!=="https:"||u.username||u.password||u.search||u.hash||(u.pathname!=="/"&&u.pathname!==""))return "";
+  return u.origin;
+ }catch(e){return "";}
+}
+function garmin(){
+ var origin=workerOrigin(settings.worker),token=settings.token,g=++generationG;
+ var fields=["bodyBattery","sleep","sleepScore","gHrv","gRest","gStress","steps"];
+ if(!origin||!token){
+  fields.forEach(function(id){put(id,"—");});put("garminBadge","Da collegare");
+  status("garminStatus","Configura il Worker personale nelle impostazioni.",false);return;
+ }
+ put("garminBadge","Caricamento");
+ var x=new XMLHttpRequest();
+ function fail(msg){if(g!==generationG)return;put("garminBadge","Non disponibile");status("garminStatus",msg,true);}
+ try{
+  x.open("GET",origin+"/v1/garmin?date="+dateStr(new Date()),true);x.timeout=30000;
+  x.setRequestHeader("Authorization","Bearer "+token);
+  x.onload=function(){
+   if(g!==generationG)return;
+   if(x.status!==200){fail("Worker o Garmin non disponibile · HTTP "+x.status);return;}
+   try{
+    var d=JSON.parse(x.responseText);
+    put("bodyBattery",fmt(d.bodyBattery));put("sleep",num(d.sleepSeconds)?Math.floor(d.sleepSeconds/3600)+"h "+pad(Math.floor(d.sleepSeconds%3600/60))+"m":"—");
+    put("steps",fmt(d.steps));put("sleepScore",fmt(d.sleepScore));put("gHrv",fmt(d.hrv));put("gRest",fmt(d.restingHR));put("gStress",fmt(d.stress));
+    put("garminBadge","Collegato");status("garminStatus","Dati "+(d.date||"")+" · "+stamp()+(d.partial?" · dati parziali":""),false);
+   }catch(e){fail("Risposta Garmin non valida.");}
+  };
+  x.onerror=function(){fail("Connessione al Worker non riuscita.");};x.ontimeout=function(){fail("Worker non risponde.");};x.send();
+ }catch(e){fail("Richiesta al Worker non riuscita.");}
+}
+var generationG=0;
+var stations={
+ groove:{name:"Groove Salad",desc:"Ambient · SomaFM",url:"https://ice5.somafm.com/groovesalad-128-mp3"},
+ beat:{name:"Beat Blender",desc:"Downtempo · SomaFM",url:"https://ice5.somafm.com/beatblender-128-mp3"},
+ mission:{name:"Mission Control",desc:"Spazio e ambient · SomaFM",url:"https://ice5.somafm.com/missioncontrol-128-mp3"},
+ drone:{name:"Drone Zone",desc:"Ambient atmosferico · SomaFM",url:"https://ice5.somafm.com/dronezone-128-mp3"},
+ custom:{name:"Stream personale",desc:"URL HTTPS diretto",url:""}
+};
+var audio=el("audio"),active="",wantPlay=false;
+function radioSelect(){
+ var id=el("station").value,s=stations[id]||stations.groove;
+ wantPlay=false;audio.pause();audio.removeAttribute("src");audio.load();active="";
+ put("stationName",s.name);put("stationDesc",s.desc);put("play","▶ Play");put("radioStatus","In pausa");
+ el("customRadio").hidden=id!=="custom";
+ if(id!=="custom")try{localStorage.setItem("gubbioStation",id);}catch(e){}
+}
+function radioPlay(){
+ if(wantPlay||!audio.paused){wantPlay=false;audio.pause();put("play","▶ Play");put("radioStatus","In pausa");return;}
+ var s=stations[el("station").value],url=s&&s.url;
+ if(!url){put("radioStatus","Imposta prima uno stream HTTPS.");return;}
+ if(active!==url){audio.src=url;active=url;}
+ wantPlay=true;put("play","Ⅱ Pausa");put("radioStatus","Connessione…");
+ try{
+  var p=audio.play();
+  if(p&&typeof p.catch==="function")p.catch(function(){if(wantPlay){wantPlay=false;put("play","▶ Play");put("radioStatus","Stream non riproducibile.");}});
+ }catch(e){wantPlay=false;put("play","▶ Play");put("radioStatus","Stream non riproducibile.");}
+}
+audio.addEventListener("playing",function(){if(wantPlay)put("radioStatus","In riproduzione");});
+audio.addEventListener("waiting",function(){if(wantPlay)put("radioStatus","Connessione…");});
+audio.addEventListener("error",function(){if(wantPlay){wantPlay=false;put("play","▶ Play");put("radioStatus","Stream non disponibile.");}});
+audio.addEventListener("ended",function(){wantPlay=false;put("play","▶ Play");put("radioStatus","Stream terminato.");});
+audio.addEventListener("pause",function(){if(!wantPlay){put("play","▶ Play");put("radioStatus","In pausa");}});
+el("station").onchange=radioSelect;el("play").onclick=radioPlay;
+el("setStream").onclick=function(){
+ var rawUrl=el("streamUrl").value.trim();
+ try{var u=new URL(rawUrl);if(u.protocol!=="https:"||u.username||u.password)throw Error();
+  stations.custom.url=u.href;put("radioStatus","Stream impostato.");
+ }catch(e){put("radioStatus","Inserisci un URL HTTPS valido.");}
+};
+function refresh(force){weather();intervals();garmin();news(force);}
+function openSettings(){el("settings").hidden=false;fill();el("settings").scrollIntoView();}
+el("openSettings").onclick=function(){if(el("settings").hidden)openSettings();else el("settings").hidden=true;};
+el("closeSettings").onclick=function(){el("settings").hidden=true;};
 el("feed").onchange=toggleFeed;
 el("config").onsubmit=function(e){
- e.preventDefault();var rss=el("rssUrl").value.trim(),key=el("key").value.trim(),mode=el("feed").value;
- if(key&&!/^[\x21-\x7e]+$/.test(key)){put("configStatus","Chiave non valida.");return;}
- if(mode==="rss"&&!/^https:\/\/[^\s]+$/i.test(rss)){put("configStatus","Inserisci un URL HTTPS valido.");return;}
- settings={key:key,feed:mode,rss:rss,proxy:el("proxy").checked};
- generation++;lastNews=0;var ok=save(el("remember").checked);resetSport();
+ e.preventDefault();
+ var key=el("key").value.trim(),rss=el("rssUrl").value.trim(),mode=el("feed").value;
+ var w=el("workerUrl").value.trim(),token=el("workerToken").value.trim(),origin=workerOrigin(w);
+ if(key&&!/^[\x21-\x7e]+$/.test(key)){put("configStatus","Chiave Intervals non valida.");return;}
+ if(mode==="rss"&&!/^https:\/\/[^\s]+$/i.test(rss)){put("configStatus","Inserisci un URL HTTPS valido per il feed.");return;}
+ if((w||token)&&(!origin||token.length<24)){put("configStatus","Servono un indirizzo Worker HTTPS e un token di almeno 24 caratteri.");return;}
+ settings={key:key,feed:mode,rss:rss,proxy:el("proxy").checked,worker:origin,token:token};
+ generation++;generationG++;lastNews=0;var ok=save();resetSport();
  put("configStatus",ok?"Impostazioni aggiornate.":"Salvataggio locale non disponibile.");
  el("settings").hidden=true;refresh(true);
 };
-el("forget").onclick=function(){settings.key="";generation++;save(false);el("key").value="";el("remember").checked=false;resetSport();put("configStatus","Chiave rimossa.");};
+el("forget").onclick=function(){
+ settings.key="";settings.token="";generation++;generationG++;
+ el("key").value="";el("workerToken").value="";el("remember").checked=false;el("rememberGarmin").checked=false;
+ save();resetSport();garmin();put("configStatus","Credenziali rimosse da questo browser.");
+};
 el("refresh").onclick=function(){refresh(true);};
-load();fill();resetSport();clock();refresh(false);
+load();fill();resetSport();radioSelect();clock();refresh(false);
 setInterval(clock,1000);setInterval(function(){refresh(false);},600000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden){clock();refresh(false);}});
 })();
+
 </script>
 </body>
 </html>
